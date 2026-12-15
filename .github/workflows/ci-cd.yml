@@ -45,14 +45,11 @@ jobs:
       - name: Các bài test tự động
         run: npm test
 
-  trien-khai:
-    name: Đưa lên trang web thật
+  dong-goi:
+    name: Đóng gói trang web
     needs: kiem-tra
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - name: Ghi phiên bản lên trang
@@ -65,5 +62,14 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+
+  trien-khai:
+    name: Đưa lên trang web thật
+    needs: dong-goi
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
         uses: actions/deploy-pages@v4
