@@ -24,6 +24,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -31,8 +33,13 @@ jobs:
       - run: npm ci
       - name: Không có mật khẩu hay key
         run: npm run kiem-tra-bi-mat
-      - name: Ô nào cũng có tên chủ
+      - name: Ô nào cũng có tên chủ và đúng luật ô ruộng
         run: npm run kiem-tra-o-dat
+      - name: Mỗi lần chỉ sửa một ô
+        if: github.event_name == 'pull_request'
+        run: npm run kiem-tra-pham-vi
+        env:
+          BASE_REF: origin/${{ github.base_ref }}
       - name: HTML viết đúng chuẩn
         run: npm run kiem-tra-html
       - name: Các bài test tự động

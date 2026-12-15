@@ -29,11 +29,22 @@ Repo thực hành của lớp "Nông dân học code". Trang web là một **cá
 | --- | --- |
 | `site/index.html`, `canh-dong.js`, `style.css` | Trang cánh đồng, tự vẽ các ô |
 | `site/o-dat/<ten>-<phong-ban>/` | Một ô ruộng: `index.html` và `thong-tin.json` |
-| `site/o-dat/_chung/` | Đồ dùng chung cho các ô (kiểu chữ) |
-| `scripts/` | Quét bí mật, kiểm tra ô có tên chủ, lập danh sách ô |
+| `site/o-dat/_chung/` | Bộ trang trí chung bắt buộc cho các ô |
+| `site/o-dat/_mau/` | Ô mẫu, ô mới copy từ đây |
+| `.githooks/pre-push` | Kiểm tra tự động trước khi đẩy lên |
+| `scripts/` | Quét bí mật, kiểm tra luật ô ruộng, lập danh sách ô |
 | `tests/` | Bài kiểm tra tự động |
 | `.github/workflows/ci-cd.yml` | Dây chuyền CI/CD |
 | `CLAUDE.md` | Hướng dẫn để Claude làm đúng quy trình |
+
+## Luật ô ruộng
+
+Máy tự kiểm tra hai lần: ngay trên máy trước khi đẩy lên (`git push`), và trên GitHub (CI). Sai luật là không đẩy lên được.
+
+- Ô mới copy từ ô mẫu `site/o-dat/_mau/`, nên ô nào cũng cùng cấu trúc: `index.html`, `style.css`, `app.js`, `thong-tin.json`.
+- Ô nào cũng dùng bộ trang trí chung `_chung/o.css`, giữ ô vừa khung 380 x 360 px và cùng màu, chữ, nút với cả cánh đồng.
+- Ô chỉ dùng file trong thư mục của mình, không tải code từ trang ngoài, không đụng tới trang chính.
+- Mỗi lần đẩy lên chỉ sửa đúng một ô. Không đẩy thẳng lên `main`.
 
 ## Chạy thử trên máy mình
 

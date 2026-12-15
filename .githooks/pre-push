@@ -1,0 +1,23 @@
+#!/bin/sh
+# Chạy tự động mỗi lần git push. Sai luật thì không cho đẩy lên.
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    echo ""
+    echo "Không đẩy thẳng lên main."
+    echo "Hãy đẩy lên một nhánh riêng (ví dụ o-dat/lan-ketoan) rồi mở Pull Request."
+    exit 1
+  fi
+done
+
+echo ""
+echo "Kiểm tra ô ruộng trước khi đẩy lên GitHub..."
+git fetch --quiet origin main 2>/dev/null
+
+if npm run --silent kiem-tra && BASE_REF=origin/main npm run --silent kiem-tra-pham-vi; then
+  echo "Mọi thứ ổn, đang đẩy lên."
+else
+  echo ""
+  echo "Chưa đẩy lên: còn lỗi ở trên. Sửa xong rồi đẩy lại."
+  exit 1
+fi
