@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { tinhPhiShip } from '../site/phi-ship.js';
+import { tinhPhiShip } from '../site/o-dat/quang-it/phi-ship.js';
 
 test('1 kg đầu là 30.000đ', () => {
   assert.equal(tinhPhiShip(1), 30000);

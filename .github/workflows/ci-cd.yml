@@ -31,9 +31,11 @@ jobs:
       - run: npm ci
       - name: Không có mật khẩu hay key
         run: npm run kiem-tra-bi-mat
+      - name: Ô nào cũng có tên chủ
+        run: npm run kiem-tra-o-dat
       - name: HTML viết đúng chuẩn
         run: npm run kiem-tra-html
-      - name: Tính phí ship đúng
+      - name: Các bài test tự động
         run: npm test
 
   trien-khai:
@@ -50,6 +52,8 @@ jobs:
         run: |
           PHIEN_BAN="${GITHUB_SHA::7} · $(TZ=Asia/Ho_Chi_Minh date '+%H:%M %d/%m/%Y')"
           sed -i "s|__PHIEN_BAN__|${PHIEN_BAN}|" site/index.html
+      - name: Lập danh sách các ô trên cánh đồng
+        run: node scripts/tao-danh-sach.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
