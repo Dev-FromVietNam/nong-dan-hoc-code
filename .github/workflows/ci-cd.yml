@@ -1,0 +1,58 @@
+# CI/CD của lớp Nông dân học code
+# - Mỗi Pull Request: chạy kiểm tra tự động (CI).
+# - Mỗi lần gộp vào main: kiểm tra lại rồi tự đưa trang web lên GitHub Pages (CD).
+name: CI/CD
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  kiem-tra:
+    name: Kiểm tra tự động
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Không có mật khẩu hay key
+        run: npm run kiem-tra-bi-mat
+      - name: HTML viết đúng chuẩn
+        run: npm run kiem-tra-html
+      - name: Tính phí ship đúng
+        run: npm test
+
+  trien-khai:
+    name: Đưa lên trang web thật
+    needs: kiem-tra
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ghi phiên bản lên trang
+        run: |
+          PHIEN_BAN="${GITHUB_SHA::7} · $(TZ=Asia/Ho_Chi_Minh date '+%H:%M %d/%m/%Y')"
+          sed -i "s|__PHIEN_BAN__|${PHIEN_BAN}|" site/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4

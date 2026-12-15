@@ -1,0 +1,77 @@
+:root {
+  --navy: #102F4B;
+  --gold: #E0BF7E;
+  --bg: #F7F7F7;
+  --surface: #FFFFFF;
+  --text: #303030;
+  --muted: #5C5C5C;
+  --line: #E1E6EC;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Be Vietnam Pro', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.hero {
+  background: var(--navy);
+  color: #F4F1EA;
+  padding: 48px 24px;
+}
+
+.hero > * { max-width: 960px; margin-left: auto; margin-right: auto; }
+.eyebrow { color: var(--gold); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; font-size: 14px; margin-bottom: 8px; }
+.hero h1 { font-size: 40px; margin-top: 0; margin-bottom: 12px; }
+.lead { color: #C9D6E3; font-size: 18px; margin: 0 auto; }
+
+main { max-width: 960px; margin: 32px auto; padding: 0 24px; display: grid; gap: 32px; }
+
+h2 { color: var(--navy); margin: 0 0 8px; }
+.muted { color: var(--muted); margin-top: 0; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+label { display: block; font-weight: 600; margin-bottom: 8px; }
+.row { display: flex; gap: 12px; flex-wrap: wrap; }
+
+input {
+  font: inherit;
+  font-size: 18px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  width: 160px;
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  font-size: 18px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: var(--navy);
+  color: #fff;
+  cursor: pointer;
+}
+
+button:hover { background: #1B4569; }
+
+.result { font-size: 28px; font-weight: 600; color: var(--navy); margin-bottom: 0; min-height: 42px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.grid:empty::after { content: "Chưa có ô nào. Bạn là người đầu tiên?"; color: var(--muted); }
+
+footer { text-align: center; padding: 32px 24px 48px; color: var(--muted); font-size: 14px; }
+footer p { margin: 4px 0; }
+#phien-ban { font-weight: 600; color: var(--navy); }

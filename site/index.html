@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nông dân học code</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">Lớp học Nông dân học code</p>
+    <h1>Trang web của cả lớp</h1>
+    <p class="lead">Trang này do cả lớp cùng xây bằng Claude. Mỗi yêu cầu của bạn sẽ đi qua GitHub, được kiểm tra tự động rồi tự đưa lên đây.</p>
+  </header>
+
+  <main>
+    <section class="card" id="phi-ship">
+      <h2>Tính phí ship</h2>
+      <p class="muted">1 kg đầu 30.000đ, mỗi kg tiếp theo 10.000đ. Số lẻ được làm tròn lên.</p>
+      <form id="form-ship">
+        <label for="can-nang">Cân nặng (kg)</label>
+        <div class="row">
+          <input id="can-nang" type="number" min="0" step="0.1" value="1" required>
+          <button type="submit">Tính phí</button>
+        </div>
+      </form>
+      <p class="result" id="ket-qua" aria-live="polite"></p>
+    </section>
+
+    <section id="goc-phong-ban">
+      <h2>Góc các phòng ban</h2>
+      <p class="muted">Mỗi phòng ban có một ô ở đây. Nhờ Claude thêm ô của phòng bạn nhé.</p>
+      <div class="grid" id="danh-sach-goc">
+        <!-- Thêm ô mới của các phòng ban vào đây -->
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Phiên bản: <span id="phien-ban">__PHIEN_BAN__</span></p>
+    <p class="muted">Chỉ dùng dữ liệu bịa. Trang này ai có link cũng xem được.</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
