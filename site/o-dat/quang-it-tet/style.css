@@ -1,0 +1,28 @@
+/* Bốn ô số ngày, giờ, phút, giây xếp ngang, tự co theo khung. */
+.dong-ho {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  text-align: center;
+}
+
+.o-so {
+  padding: 10px 0;
+  border-radius: var(--bo-goc);
+  background: var(--navy);
+  color: var(--gold);
+}
+
+.o-so span {
+  display: block;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.o-so small {
+  color: #fff;
+  font-size: 12px;
+}
+
+#loi-chuc { color: var(--do); text-align: center; }
