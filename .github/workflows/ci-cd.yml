@@ -1,6 +1,7 @@
 # CI/CD của lớp Nông dân học code
-# - Mỗi Pull Request: chạy kiểm tra tự động (CI).
-# - Mỗi lần gộp vào main: kiểm tra lại rồi tự đưa trang web lên GitHub Pages (CD).
+# - Mỗi Pull Request: chạy 4 bước kiểm tra tự động (CI).
+# - Mỗi lần gộp vào main: kiểm tra lại, đóng gói, đưa lên GitHub Pages (CD),
+#   rồi mở trang web thật để chắc bản mới đã lên.
 name: CI/CD
 
 on:
@@ -19,8 +20,22 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  kiem-tra:
-    name: Kiểm tra tự động
+  # ---------- CI: kiểm tra tự động ----------
+  bi-mat:
+    name: "CI 1 · Không lộ mật khẩu, key"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Quét mật khẩu, API key, token
+        run: npm run kiem-tra-bi-mat
+
+  luat-o:
+    name: "CI 2 · Đúng luật ô ruộng"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -31,23 +46,44 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Không có mật khẩu hay key
-        run: npm run kiem-tra-bi-mat
-      - name: Ô nào cũng có tên chủ và đúng luật ô ruộng
+      - name: Ô nào cũng có tên chủ và đúng luật
         run: npm run kiem-tra-o-dat
       - name: Mỗi lần chỉ sửa một ô
         if: github.event_name == 'pull_request'
         run: npm run kiem-tra-pham-vi
         env:
           BASE_REF: origin/${{ github.base_ref }}
-      - name: HTML viết đúng chuẩn
+
+  html:
+    name: "CI 3 · HTML viết đúng chuẩn"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Kiểm tra HTML
         run: npm run kiem-tra-html
-      - name: Các bài test tự động
+
+  test:
+    name: "CI 4 · Test tự động"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Chạy các bài test
         run: npm test
 
+  # ---------- CD: tự đưa lên web ----------
   dong-goi:
-    name: Đóng gói trang web
-    needs: kiem-tra
+    name: "CD 1 · Đóng gói trang web"
+    needs: [bi-mat, luat-o, html, test]
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
@@ -64,12 +100,45 @@ jobs:
           path: site
 
   trien-khai:
-    name: Đưa lên trang web thật
+    name: "CD 2 · Đưa lên trang web thật"
     needs: dong-goi
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
+    outputs:
+      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - id: deploy
         uses: actions/deploy-pages@v4
+
+  kiem-tra-web-that:
+    name: "CD 3 · Mở web thật kiểm tra"
+    needs: trien-khai
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trang đã lên đúng bản mới
+        env:
+          URL: ${{ needs.trien-khai.outputs.url }}
+        run: |
+          PHIEN_BAN="${GITHUB_SHA::7}"
+          for lan in $(seq 1 18); do
+            if curl -fsS "${URL}?v=${GITHUB_RUN_ID}-${lan}" | grep -q "$PHIEN_BAN"; then
+              echo "Trang web thật đã hiện bản $PHIEN_BAN"
+              exit 0
+            fi
+            echo "Chưa thấy bản mới, thử lại sau 10 giây (lần $lan)"
+            sleep 10
+          done
+          echo "::error::Sau 3 phút trang web vẫn chưa hiện bản $PHIEN_BAN"
+          exit 1
+      - name: Ô nào cũng mở được
+        env:
+          URL: ${{ needs.trien-khai.outputs.url }}
+        run: |
+          DS=$(curl -fsS "${URL}o-dat/danh-sach.json?v=${GITHUB_RUN_ID}")
+          echo "Cánh đồng có $(echo "$DS" | jq 'length') ô"
+          for o in $(echo "$DS" | jq -r '.[].thu_muc'); do
+            curl -fsS -o /dev/null "${URL}o-dat/${o}/"
+            echo "Ô $o: mở được"
+          done
