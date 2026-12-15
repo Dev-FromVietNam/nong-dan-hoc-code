@@ -9,13 +9,20 @@ Repo thực hành của lớp "Nông dân học code". Trang web là một **cá
 1. **Ra yêu cầu:** bạn nói với Claude muốn làm gì trong ô của mình, kèm tên và phòng ban.
 2. **Code:** Claude tạo hoặc sửa thư mục ô của bạn trong `site/o-dat/`.
 3. **Branch và Pull Request:** thay đổi nằm trên một nhánh riêng, rồi gửi đề nghị gộp (PR) vào bản chung. Tên PR có tên bạn.
-4. **CI (kiểm tra tự động):** GitHub tự chạy các bước kiểm tra:
-   - không có mật khẩu hay key bị lộ,
-   - ô nào cũng có tên chủ (thiếu là báo đỏ),
-   - HTML viết đúng chuẩn,
-   - các bài test vẫn đúng.
+4. **CI (kiểm tra tự động):** GitHub chạy cùng lúc 4 bước, bước nào sai là báo đỏ:
+   - CI 1: không có mật khẩu hay key bị lộ,
+   - CI 2: đúng luật ô ruộng (có tên chủ, chỉ sửa một ô),
+   - CI 3: HTML viết đúng chuẩn,
+   - CI 4: các bài test tự động vẫn đúng.
 5. **Merge:** kiểm tra xanh thì gộp vào `main`.
-6. **CD (tự đưa lên):** GitHub tự lập danh sách ô rồi đưa trang mới lên GitHub Pages. Khoảng một phút sau, tải lại trang là thấy ô của bạn, kèm số phiên bản mới ở cuối trang.
+6. **CD (tự đưa lên):** sau khi gộp, GitHub chạy tiếp:
+   - CD 1: đóng gói trang web, ghi số phiên bản,
+   - CD 2: đưa lên GitHub Pages,
+   - CD 3: tự mở trang web thật, kiểm tra đã hiện đúng bản mới và ô nào cũng mở được.
+
+   Khoảng một đến hai phút sau, tải lại trang là thấy ô của bạn, kèm số phiên bản mới ở cuối trang.
+
+Xem sơ đồ các bước này ở tab **Actions** của repo.
 
 ## Biết ai làm ô nào
 
