@@ -1,40 +1,79 @@
-/* Kiểu chữ chung cho các ô. Ô nào muốn dùng thì thêm:
+/* Bộ trang trí chung cho mọi ô ruộng. BẮT BUỘC: index.html của ô nào cũng phải có
    <link rel="stylesheet" href="../_chung/o.css">
-   Không bắt buộc: ô của bạn trang trí thế nào cũng được. */
+   (CI kiểm tra). File style.css riêng của ô đặt SAU dòng này để thêm nét riêng.
+
+   Ô được nhúng vào cánh đồng trong khung khoảng 380 x 360 px.
+   File này giữ cho ô luôn vừa khung: không bao giờ cuộn ngang,
+   nội dung dài thì cuộn dọc bên trong ô. */
+
 :root {
   --navy: #102F4B;
+  --navy-nhat: #1B4569;
   --gold: #E0BF7E;
-  --text: #303030;
-  --muted: #5C5C5C;
-  --line: #E1E6EC;
+  --nen: #FFFFFF;
+  --nen-phu: #F7F7F7;
+  --chu: #303030;
+  --chu-phu: #5C5C5C;
+  --vien: #E1E6EC;
+  --xanh: #1F7A44;
+  --do: #B42318;
+  --bo-goc: 10px;
 }
 
-* { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow-x: hidden;
+}
 
 body {
-  margin: 0;
-  padding: 20px;
+  padding: 16px;
+  overflow-y: auto;
   font-family: 'Be Vietnam Pro', Arial, sans-serif;
-  color: var(--text);
+  font-size: 15px;
   line-height: 1.5;
+  color: var(--chu);
+  background: var(--nen);
 }
 
-h1, h2 { color: var(--navy); margin-top: 0; }
+/* Không phần tử nào được rộng quá ô */
+img, video, canvas, svg, iframe, table, pre { max-width: 100%; }
+img, video, canvas { height: auto; }
+pre { overflow-x: auto; }
+
+h1, h2, h3 { color: var(--navy); margin: 0 0 8px; line-height: 1.3; }
+h1 { font-size: 22px; }
+h2 { font-size: 19px; }
+h3 { font-size: 16px; }
+p { margin: 0 0 8px; }
+
+.phu { color: var(--chu-phu); font-size: 13px; }
 
 button {
   font: inherit;
   font-weight: 600;
   padding: 8px 16px;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--bo-goc);
   background: var(--navy);
   color: #fff;
   cursor: pointer;
 }
+button:hover { background: var(--navy-nhat); }
+button.phu-nut { background: var(--nen-phu); color: var(--navy); border: 1px solid var(--vien); }
 
-input, select {
+input, select, textarea {
   font: inherit;
+  max-width: 100%;
   padding: 8px 12px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
+  border: 1px solid var(--vien);
+  border-radius: var(--bo-goc);
 }
+
+label { display: block; font-weight: 600; margin-bottom: 4px; }
+
+.hang { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.the { background: var(--nen-phu); border: 1px solid var(--vien); border-radius: var(--bo-goc); padding: 12px; }
+.ket-qua { font-size: 20px; font-weight: 600; color: var(--navy); }

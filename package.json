@@ -3,13 +3,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test \"tests/**/*.test.js\"",
+    "test": "node --test --test-reporter=spec \"tests/**/*.test.js\"",
     "kiem-tra-bi-mat": "node scripts/kiem-tra-bi-mat.js",
     "kiem-tra-o-dat": "node scripts/kiem-tra-o-dat.js",
     "kiem-tra-html": "html-validate \"site/**/*.html\"",
     "tao-danh-sach": "node scripts/tao-danh-sach.js",
     "kiem-tra": "npm run kiem-tra-bi-mat && npm run kiem-tra-o-dat && npm run kiem-tra-html && npm test",
-    "xem": "npm run tao-danh-sach && npx --yes serve site"
+    "xem": "npm run tao-danh-sach && npx --yes serve site",
+    "kiem-tra-pham-vi": "node scripts/kiem-tra-pham-vi.js",
+    "prepare": "git config core.hooksPath .githooks"
   },
   "devDependencies": {
     "html-validate": "^9.0.0"
