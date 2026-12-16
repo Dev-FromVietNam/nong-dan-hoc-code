@@ -1,0 +1,8 @@
+/* Nét riêng của ô đố vui. Màu, font, nút đã có sẵn trong ../_chung/o.css. */
+.cau-hoi { font-weight: 600; min-height: 40px; }
+.dap-an { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+.dap-an button { text-align: left; width: 100%; }
+.dap-an button.dung { background: var(--xanh); color: #fff; }
+.dap-an button.sai { background: var(--do); color: #fff; }
+.dap-an button:disabled { cursor: default; opacity: 1; }
+.nhan-xet { font-size: 14px; min-height: 20px; }
