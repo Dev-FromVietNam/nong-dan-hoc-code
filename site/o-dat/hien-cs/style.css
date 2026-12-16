@@ -1,0 +1,43 @@
+/* Cây thông, bóng đèn và đồng hồ đếm ngược. */
+.khung-cay { text-align: center; margin-bottom: 10px; }
+
+#cay { width: 150px; max-width: 60%; display: block; margin: 0 auto 4px; }
+
+.la { fill: var(--xanh); }
+.goc { fill: #7A4B2A; }
+.sao { fill: var(--gold); }
+
+.bong { fill: #C9CED6; transition: fill 0.4s; }
+.bong.sang { animation: nhap-nhay 1.6s ease-in-out infinite; }
+.bong.sang:nth-child(3n)   { fill: var(--do);   }
+.bong.sang:nth-child(3n+1) { fill: var(--gold); }
+.bong.sang:nth-child(3n+2) { fill: #FFFFFF;     }
+.bong.sang:nth-child(even) { animation-delay: 0.8s; }
+
+@keyframes nhap-nhay {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bong.sang { animation: none; }
+}
+
+.dong-ho {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  text-align: center;
+}
+
+.o-so {
+  padding: 8px 0;
+  border-radius: var(--bo-goc);
+  background: var(--navy);
+  color: var(--gold);
+}
+
+.o-so span { display: block; font-size: 24px; font-weight: 700; line-height: 1.2; }
+.o-so small { color: #fff; font-size: 12px; }
+
+#loi-chuc { color: var(--do); text-align: center; margin-top: 8px; }
