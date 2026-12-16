@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cây Noel đếm ngược</title>
+  <link rel="stylesheet" href="../_chung/o.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <h2>Cây Noel đếm ngược</h2>
+  <p class="phu">Từ 1/12, mỗi ngày cây sáng thêm một bóng đèn. Đủ 24 bóng là Giáng sinh!</p>
+
+  <div class="the khung-cay">
+    <svg id="cay" viewBox="0 0 120 130" role="img" aria-label="Cây thông Noel">
+      <polygon class="sao" points="60,2 64,12 75,12 66,19 69,30 60,23 51,30 54,19 45,12 56,12"/>
+      <polygon class="la" points="60,18 85,50 35,50"/>
+      <polygon class="la" points="60,34 95,78 25,78"/>
+      <polygon class="la" points="60,54 108,108 12,108"/>
+      <rect class="goc" x="52" y="108" width="16" height="16" rx="2"/>
+      <g id="den"></g>
+    </svg>
+    <p class="phu" id="so-den" aria-live="polite"></p>
+  </div>
+
+  <div class="dong-ho">
+    <div class="o-so"><span id="ngay">--</span><small>ngày</small></div>
+    <div class="o-so"><span id="gio">--</span><small>giờ</small></div>
+    <div class="o-so"><span id="phut">--</span><small>phút</small></div>
+    <div class="o-so"><span id="giay">--</span><small>giây</small></div>
+  </div>
+  <p class="ket-qua" id="loi-chuc" aria-live="polite"></p>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
