@@ -1,0 +1,33 @@
+/* Nét riêng của ô vòng quay. Màu, font, nút đã có sẵn trong ../_chung/o.css. */
+.vong-quay {
+  position: relative;
+  width: 190px;
+  max-width: 100%;
+  margin: 4px auto 8px;
+  padding-top: 6px;
+}
+
+#banh-xe {
+  display: block;
+  border-radius: 50%;
+  border: 3px solid var(--gold);
+  transition: transform 4s cubic-bezier(0.17, 0.67, 0.2, 1);
+}
+
+/* Mũi tên ở trên cùng chỉ vào ô trúng */
+.mui-ten {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 18px solid var(--navy);
+  z-index: 1;
+}
+
+.giua { justify-content: center; }
+.giua .ket-qua { margin: 0; font-size: 17px; }
+button:disabled { opacity: 0.6; cursor: wait; }

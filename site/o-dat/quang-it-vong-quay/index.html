@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vòng quay may mắn Tết</title>
+  <link rel="stylesheet" href="../_chung/o.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <h2>Vòng quay may mắn Tết</h2>
+  <p class="phu">Bấm quay để thử vận may cuối năm (giải thưởng cho vui).</p>
+
+  <div class="vong-quay">
+    <div class="mui-ten" aria-hidden="true"></div>
+    <canvas id="banh-xe" width="190" height="190" role="img" aria-label="Vòng quay giải thưởng"></canvas>
+  </div>
+
+  <div class="hang giua">
+    <button type="button" id="nut">Quay!</button>
+    <p class="ket-qua" id="ket-qua" aria-live="polite"></p>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
