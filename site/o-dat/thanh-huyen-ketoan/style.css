@@ -1,0 +1,17 @@
+/* Nét riêng của ô. Màu, font, nút đã có sẵn trong ../_chung/o.css. */
+.nhap {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.nhap input { width: 100%; }
+
+.the p { margin: 0; }
+.the .ket-qua { margin: 4px 0; }
+
+#tinh-trang { font-weight: 600; }
+#tinh-trang.con-han { color: var(--xanh); }
+#tinh-trang.den-han { color: var(--navy); }
+#tinh-trang.qua-han { color: var(--do); }

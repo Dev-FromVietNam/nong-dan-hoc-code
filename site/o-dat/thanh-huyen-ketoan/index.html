@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Máy tính hạn công nợ</title>
+  <link rel="stylesheet" href="../_chung/o.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <h2>Máy tính hạn công nợ</h2>
+  <p class="phu">Nhập ngày hóa đơn và số ngày cho nợ để biết hạn thanh toán.</p>
+
+  <div class="nhap">
+    <div>
+      <label for="ngay-hoa-don">Ngày hóa đơn</label>
+      <input type="date" id="ngay-hoa-don">
+    </div>
+    <div>
+      <label for="so-ngay-no">Số ngày nợ</label>
+      <input type="number" id="so-ngay-no" min="0" max="3650" step="1" value="30">
+    </div>
+  </div>
+
+  <div class="the" aria-live="polite">
+    <p class="phu" id="nhan">Hạn thanh toán</p>
+    <p class="ket-qua" id="han"></p>
+    <p id="tinh-trang"></p>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
