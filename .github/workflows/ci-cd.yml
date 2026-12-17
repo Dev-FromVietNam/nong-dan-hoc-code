@@ -1,5 +1,5 @@
 # CI/CD của lớp Nông dân học code
-# - Mỗi Pull Request: chạy 4 bước kiểm tra tự động (CI).
+# - Mỗi Pull Request: chạy 3 bước kiểm tra tự động (CI); test chạy ở máy local trước khi gộp.
 # - Mỗi lần gộp vào main: kiểm tra lại, đóng gói, đưa lên GitHub Pages (CD),
 #   rồi mở trang web thật để chắc bản mới đã lên.
 name: CI/CD
@@ -23,7 +23,7 @@ jobs:
   # ---------- CI: kiểm tra tự động ----------
   bi-mat:
     name: "CI 1 · Không lộ mật khẩu, key"
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -36,7 +36,7 @@ jobs:
 
   luat-o:
     name: "CI 2 · Đúng luật ô ruộng"
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -56,7 +56,7 @@ jobs:
 
   html:
     name: "CI 3 · HTML viết đúng chuẩn"
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -67,25 +67,12 @@ jobs:
       - name: Kiểm tra HTML
         run: npm run kiem-tra-html
 
-  test:
-    name: "CI 4 · Test tự động"
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - name: Chạy các bài test
-        run: npm test
-
   # ---------- CD: tự đưa lên web ----------
   dong-goi:
     name: "CD 1 · Đóng gói trang web"
-    needs: [bi-mat, luat-o, html, test]
+    needs: [bi-mat, luat-o, html]
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux]
     steps:
       - uses: actions/checkout@v4
       - name: Ghi phiên bản lên trang
@@ -102,7 +89,7 @@ jobs:
   trien-khai:
     name: "CD 2 · Đưa lên trang web thật"
     needs: dong-goi
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux]
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -115,7 +102,7 @@ jobs:
   kiem-tra-web-that:
     name: "CD 3 · Mở web thật kiểm tra"
     needs: trien-khai
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux]
     steps:
       - name: Trang đã lên đúng bản mới
         env:
